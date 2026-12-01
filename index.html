@@ -36,7 +36,7 @@
       ],
       "description":"SEO Local, optimización de Google Business Profile y páginas web que venden para negocios locales: pizzerías, restaurantes, abogados, doctores y más.",
       "image":"https://marketingynegociosdigitales.com/favicon.png",
-      "address":{"@type":"PostalAddress","addressRegion":"Estado de México","addressCountry":"MX"},
+      "address":{"@type":"PostalAddress","streetAddress":"Andrés Quintana Roo, Col. Vista Hermosa","addressLocality":"Jilotepec de Molina Enríquez","addressRegion":"Estado de México","postalCode":"54240","addressCountry":"MX"},
       "areaServed":[
         {"@type":"AdministrativeArea","name":"Estado de México"},
         {"@type":"Country","name":"México"}
@@ -811,7 +811,7 @@ h1.mega .ln{display:block;white-space:nowrap}
     </div>
     <div class="rl-pre"><button class="btn" id="rlBtn">Parar ruleta <span class="ar"><span>→</span><span>→</span></span></button></div>
     <div class="rl-res" id="rlRes">
-      <div class="big" id="rlPct">3%</div>
+      <div class="big" id="rlPct">10%</div>
       <p id="rlMsg"></p>
       <button class="btn lime" id="rlSave" type="button">💾 Guarda tu descuento aquí <span class="ar"><span>→</span><span>→</span></span></button>
       <div class="rl-note">Se guarda en esta página y lo reclamas cuando quieras por WhatsApp.</div>
@@ -880,7 +880,7 @@ const reduce=false; /* animaciones siempre activas, aunque el sistema tenga "red
   function stop(){if(state==='spin'){state='brake';t0=performance.now();a0=ang;$('#rlHub').textContent='...';clearTimeout(fin);fin=setTimeout(()=>{if(state==='brake'){ang=a0+V*D/2;state='done';cv.style.transform=`rotate(${ang}rad)`;finish()}},D+300)}}
   function finish(){
     const a=((-Math.PI/2-ang)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-    const o=OPT[Math.floor(a/SEG)%N],pct=10+Math.floor(Math.random()*6); /* descuento entre 10% y 15% */
+    const o=OPT[Math.floor(a/SEG)%N],pct=10; /* descuento fijo del 10% */
     $('#rlPct').textContent=pct+'%';
     $('#rlMsg').innerHTML=`¡Felicidades! Tienes un <b>${pct}% de descuento</b> en ${o.t}.`;
     cur={pct,t:o.t};
@@ -900,6 +900,7 @@ const reduce=false; /* animaciones siempre activas, aunque el sistema tenga "red
   let cur=null;
   const deal=$('#deal');
   function showDeal(d,pulse){
+    d.pct=10; /* también corrige descuentos guardados antes */
     $('#dealT').innerHTML=`Reclama tu <b>${d.pct}% de descuento</b> en ${d.t} vía WhatsApp.`;
     $('#dealA').href='https://wa.me/525665817161?text='+encodeURIComponent(`Hola, quiero reclamar mi ${d.pct}% de descuento en ${d.t}.`);
     deal.hidden=false;

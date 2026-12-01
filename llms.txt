@@ -110,7 +110,7 @@ No es obligatorio para el servicio de Google, pero se recomienda tenerla porque 
 - WhatsApp: https://wa.me/525665817161
 - Llamada: +52 56 6581 7161
 - Pago de servicios: enlaces de Stripe indicados arriba.
-- Promoción de bienvenida: el sitio muestra una ruleta con descuentos del 10% al 15% sobre el objetivo que el visitante elija; el descuento se reclama escribiendo por WhatsApp.
+- Promoción de bienvenida: el sitio muestra una ruleta con un descuento del 10% sobre el objetivo que el visitante elija; el descuento se reclama escribiendo por WhatsApp.
 
 ## Redes oficiales
 
