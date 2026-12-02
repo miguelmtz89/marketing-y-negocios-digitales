@@ -811,6 +811,7 @@ h1.mega .ln{display:block;white-space:nowrap}
     </div>
     <div class="rl-pre"><button class="btn" id="rlBtn">Parar ruleta <span class="ar"><span>→</span><span>→</span></span></button></div>
     <div class="rl-res" id="rlRes">
+      <span class="rl-tag" style="display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-d);background:rgba(249,115,22,.14);padding:6px 14px;border-radius:999px;margin-bottom:10px">Cupón de Descuento</span>
       <div class="big" id="rlPct">10%</div>
       <p id="rlMsg"></p>
       <button class="btn lime" id="rlSave" type="button">💾 Guarda tu descuento aquí <span class="ar"><span>→</span><span>→</span></span></button>
@@ -882,7 +883,7 @@ const reduce=false; /* animaciones siempre activas, aunque el sistema tenga "red
     const a=((-Math.PI/2-ang)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
     const o=OPT[Math.floor(a/SEG)%N],pct=10; /* descuento fijo del 10% */
     $('#rlPct').textContent=pct+'%';
-    $('#rlMsg').innerHTML=`¡Felicidades! Tienes un <b>${pct}% de descuento</b> en ${o.t}.`;
+    $('#rlMsg').innerHTML=`Reclama tu <b>cupón de ${pct}% de descuento</b> en cualquiera de los 2 planes.`;
     cur={pct,t:o.t};
     $('#rlHub').textContent='🎉';rl.classList.add('done');
     try{sessionStorage.setItem('mnd_rl','1')}catch(e){}
@@ -901,8 +902,8 @@ const reduce=false; /* animaciones siempre activas, aunque el sistema tenga "red
   const deal=$('#deal');
   function showDeal(d,pulse){
     d.pct=10; /* también corrige descuentos guardados antes */
-    $('#dealT').innerHTML=`Reclama tu <b>${d.pct}% de descuento</b> en ${d.t} vía WhatsApp.`;
-    $('#dealA').href='https://wa.me/525665817161?text='+encodeURIComponent(`Hola, quiero reclamar mi ${d.pct}% de descuento en ${d.t}.`);
+    $('#dealT').innerHTML=`Reclama tu <b>${d.pct}% de descuento</b> en cualquiera de los 2 planes vía WhatsApp.`;
+    $('#dealA').href='https://wa.me/525665817161?text='+encodeURIComponent(`Hola, quiero reclamar mi ${d.pct}% de descuento en cualquiera de los 2 planes.`);
     deal.hidden=false;
     if(pulse){deal.classList.remove('pulse');void deal.offsetWidth;deal.classList.add('pulse')}
   }
