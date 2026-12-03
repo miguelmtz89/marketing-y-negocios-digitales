@@ -197,6 +197,10 @@ h1.mega .ln{display:block;white-space:nowrap}
 .logos:empty{display:none}
 .logos .tr{display:inline-flex;align-items:center;gap:70px;padding-right:70px;animation:mq 30s linear infinite}
 .logos img{height:clamp(34px,4.5vw,56px);width:auto;max-width:170px;object-fit:contain}
+.logos a{display:block;flex:none;border-radius:10px;transition:transform .3s var(--ease),opacity .3s}
+.logos a:hover{transform:scale(1.08)}
+.logos a:focus-visible{outline:2px solid var(--orange);outline-offset:6px}
+.logos:hover .tr,.logos:focus-within .tr{animation-play-state:paused}
 @media(max-width:720px){.logos{padding:20px 0}.logos .tr{gap:48px;padding-right:48px}.logos img{height:72px;max-width:220px}}
 
 /* ---------- STATS ---------- */
@@ -290,9 +294,9 @@ h1.mega .ln{display:block;white-space:nowrap}
 .stars-r{color:var(--amber);letter-spacing:3px;font-size:15px;margin-bottom:16px}
 .test q{display:block;quotes:none;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.3;letter-spacing:-.03em;font-weight:600}
 .who{display:flex;gap:12px;align-items:center}
-.av{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
-.test:nth-child(2) .av{background:var(--orange)}
-.test:nth-child(3) .av{background:#5a8c07}
+.av{width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;background:var(--cream-2);box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--ink)}
+.test:nth-child(2) .av{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px var(--orange)}
+.test:nth-child(3) .av{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #5a8c07}
 .who b{display:block;font-size:14px;line-height:1.2}
 .who small{color:var(--muted);font-size:12.5px;line-height:1.2;display:block;margin-top:3px}
 
@@ -669,9 +673,9 @@ h1.mega .ln{display:block;white-space:nowrap}
       <div class="kpi rv" style="--d:.21s"><b>30 días</b><span>a los primeros resultados</span></div>
     </div>
     <div class="tests">
-      <article class="test rv"><div><div class="stars-r">★★★★★</div><q>"En 2 meses mi pizzería pasó de recibir 5 pedidos online a más de 35 al día. No lo puedo creer. Antes no aparecía ni en el mapa."</q></div><div class="who"><span class="av">CR</span><div><b>Carlos R.</b><small>Pizzería Don Carlos, CDMX</small></div></div></article>
-      <article class="test rv" style="--d:.1s"><div><div class="stars-r">★★★★★</div><q>"Mi restaurante estaba medio vacío entre semana. Ahora tengo lista de espera los jueves y viernes. El SEO local funciona de verdad."</q></div><div class="who"><span class="av">MT</span><div><b>María T.</b><small>Restaurante La Hacienda, Guadalajara</small></div></div></article>
-      <article class="test rv" style="--d:.2s"><div><div class="stars-r">★★★★★</div><q>"Como abogado nunca creí en el marketing digital. Hoy el 60% de mis nuevos clientes me encuentran en Google. Inversión que vale la pena."</q></div><div class="who"><span class="av">FA</span><div><b>Lic. Fernández</b><small>Despacho Fernández &amp; Asociados, Monterrey</small></div></div></article>
+      <article class="test rv"><div><div class="stars-r">★★★★★</div><q>"En 2 meses mi pizzería pasó de recibir 5 pedidos online a más de 35 al día. No lo puedo creer. Antes no aparecía ni en el mapa."</q></div><div class="who"><img class="av" src="/resenas/cliente-pizzeria.webp" alt="Carlos R., dueño de Pizzería Don Carlos" width="52" height="52" loading="lazy" decoding="async"><div><b>Carlos R.</b><small>Pizzería Don Carlos, CDMX</small></div></div></article>
+      <article class="test rv" style="--d:.1s"><div><div class="stars-r">★★★★★</div><q>"Mi restaurante estaba medio vacío entre semana. Ahora tengo lista de espera los jueves y viernes. El SEO local funciona de verdad."</q></div><div class="who"><img class="av" src="/resenas/cliente-restaurante-la-hacienda.webp" alt="María T., de Restaurante La Hacienda" width="52" height="52" loading="lazy" decoding="async"><div><b>María T.</b><small>Restaurante La Hacienda, Guadalajara</small></div></div></article>
+      <article class="test rv" style="--d:.2s"><div><div class="stars-r">★★★★★</div><q>"Como abogado nunca creí en el marketing digital. Hoy el 60% de mis nuevos clientes me encuentran en Google. Inversión que vale la pena."</q></div><div class="who"><img class="av" src="/resenas/cliente-abogado.webp" alt="Lic. Fernández, de Despacho Fernández &amp; Asociados" width="52" height="52" loading="lazy" decoding="async"><div><b>Lic. Fernández</b><small>Despacho Fernández &amp; Asociados, Monterrey</small></div></div></article>
     </div>
     <div class="logos" id="logos" aria-label="Negocios que confían en nosotros"></div>
   </div>
@@ -1009,8 +1013,22 @@ const words=['SEO Local','Google Business','Páginas web que venden','Clientes r
 $('#mq').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
 
 /* logos (agrega nombres de archivo de la carpeta /logos) */
-const logos=['abogados-logitpos.webp','cox-optica.webp','garcias-pizzas-logotipo.webp','iudej-universidad.webp','logo-hamburguesas-maliburguers.webp','logotipo-constructora.webp','logotipo-laboratorio-santa-fe.webp','vidrieria-logotipo.webp'];
-if(logos.length){const t=[...logos,...logos].map(f=>`<img src="logos/${f}" alt="" loading="lazy">`).join('');$('#logos').innerHTML=`<div class="tr">${t}</div>`}
+/* [archivo, nombre del negocio, CID de su ficha de Google Maps] */
+const logos=[
+  ['abogados-logitpos.webp','Abogados y Peritos Continental','11422639382497765409'],
+  ['cox-optica.webp','Centro Óptico COX','11362026073708581215'],
+  ['garcias-pizzas-logotipo.webp',"García's Pizzas",'14508066107687856184'],
+  ['iudej-universidad.webp','Instituto Universitario de Jilotepec (IUDEJ)','6533587076661538674'],
+  ['logo-hamburguesas-maliburguers.webp','Hamburguesas Maliburguers','6045407337337173112'],
+  ['logotipo-constructora.webp','Constructora JAD-ROO Enterprise Dazzle','11211562069405947136'],
+  ['logotipo-laboratorio-santa-fe.webp','Laboratorio Clínico Santa Fé','10879565837731632236'],
+  ['vidrieria-logotipo.webp','Vidrio y Aluminio Jilo','8598295990756908313']
+];
+if(logos.length){
+  const item=([f,n,cid],copy)=>`<a href="https://maps.google.com/?cid=${cid}" target="_blank" rel="noopener" title="${n} en Google Maps"${copy?' tabindex="-1" aria-hidden="true"':''}><img src="/logos/${f}" alt="${n}" loading="lazy"></a>`;
+  const t=logos.map(l=>item(l,0)).join('')+logos.map(l=>item(l,1)).join('');
+  $('#logos').innerHTML=`<div class="tr">${t}</div>`;
+}
 
 /* nav states */
 const nav=$('#nav');
